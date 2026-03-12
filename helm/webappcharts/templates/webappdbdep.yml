@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webappdb
+  labels:
+    app: webappdb
+spec:
+  selector:
+    matchLabels:
+      app: webappdb
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: webappdb
+    spec:
+      containers:
+        - name: webappdb
+          image: web/webappdb
+          ports:
+            - name: webappdb-port
+              containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secret
+                  key: db-pass
+#        env:
+#         - name: MYSQL_ROOT_PASSWORD
+#           value: "vprodbpass"
+

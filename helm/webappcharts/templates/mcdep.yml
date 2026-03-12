@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webappc
+  labels:
+    app: webappc
+spec:
+  selector:
+    matchLabels:
+      app: webappc
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: webappc
+    spec:
+      containers:
+        - name: webappc
+          image: memcached
+          ports:
+            - name: webappc-port
+              containerPort: 11211
